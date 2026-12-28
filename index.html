@@ -22,7 +22,7 @@ h1 span{color:#c084fc}.handle{font-weight:bold;color:#e9d5ff}.slogan{margin:8px 
 .btn small{display:block;font-size:13px;font-weight:normal;margin-top:4px;color:#f3e8ff}
 .btn.iphone{background:linear-gradient(90deg,#312e81,#7c3aed)}
 .btn:active{opacity:.85}.hidden{display:none!important}
-.gen-arrow{display:block;margin:6px auto 0;background:none;border:0;color:#e879f9;font-size:54px;line-height:1;cursor:pointer;animation:bounce 1s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+.gen-arrow{display:block;width:68px;height:68px;margin:12px auto 2px;border:2px solid #e879f9;border-radius:50%;background:rgba(124,58,237,.92);color:#fff;font-size:38px;font-weight:bold;line-height:64px;text-align:center;cursor:pointer;box-shadow:0 0 24px rgba(232,121,249,.85);animation:bounce 1s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent;position:relative;z-index:5}.gen-arrow.show{display:block!important;visibility:visible!important;opacity:1!important}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(10px)}}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -58,6 +58,7 @@ footer{text-align:center;color:#a78bfa;font-size:13px;padding:8px 0 20px}
    <div class="hero-txt"><span class="badge">DOWNLOAD OFICIAL</span>
     <h1 id="logo">RX <span>SENSI</span></h1>
     <div class="handle">@zac__zx07</div><p class="slogan">Jogue limpo. Jogue RX ⚡</p>
+    <button id="genArrow" class="gen-arrow hidden" aria-label="Ir pra seção de download">⬇</button>
    </div></div>
 
   <div class="card gen" id="genCard">
@@ -65,26 +66,27 @@ footer{text-align:center;color:#a78bfa;font-size:13px;padding:8px 0 20px}
     <div class="gen-num" id="genNum">10</div>
     <div class="bar"><i id="genBar"></i></div>
     <p id="genText">Aguarda só um pouquinho 💜</p>
-    <button id="genArrow" class="gen-arrow hidden" aria-label="Ir pra seção de download">⬇</button>
-  </div>
+      </div>
 <script>
 /* contagem GERANDO LINK: comeca ja, ancorada no relogio (nao espera o resto da pagina) */
 (function(){var end=Date.now()+10000,done=false;
 function $(id){return document.getElementById(id);}
+function finish(){if(done)return;done=true;
+ var a=$("genArrow");if(a){a.classList.remove("hidden");a.classList.add("show");a.style.display="block";}
+ $("genNum").textContent="\u2713";$("genBar").style.width="100%";
+ $("genTitle").textContent="LINK GERADO! 🔥";$("genText").textContent="Toca na setinha pra baixar 💜";
+ var w=$("dlWait");if(w)w.textContent="Escolhe teu aparelho:";
+ var o=$("dlOptions");if(o)o.classList.remove("hidden");}
 function tick(){var left=end-Date.now();
- if(left<=0){if(!done){done=true;$("genNum").textContent="\u2713";$("genBar").style.width="100%";
-  $("genTitle").textContent="LINK GERADO! 🔥";$("genText").textContent="Toca na setinha pra baixar 💜";
-  $("genArrow").classList.remove("hidden");
-  var w=$("dlWait");if(w)w.textContent="Escolhe teu aparelho:";
-  $("dlOptions").classList.remove("hidden");}return;}
+ if(left<=0){finish();return;}
  $("genNum").textContent=Math.ceil(left/1000);
  $("genBar").style.width=((10000-left)/100)+"%";
  setTimeout(tick,50);}
-tick();
+tick();setTimeout(finish,10000);
 $("genArrow").addEventListener("click",function(){
  var sec=$("downloadSection");if(!sec)return;
  try{sec.scrollIntoView({behavior:"smooth",block:"start"});}
- catch(e){window.scrollTo(0,sec.offsetTop);}});})();
+ catch(e){var y=sec.getBoundingClientRect().top+(window.pageYOffset||0);window.scrollTo(0,y);}});})();
 </script>
 
   <div class="card"><h2>O que tem no RX Sensi</h2><ul>
