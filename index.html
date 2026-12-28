@@ -2157,7 +2157,15 @@ body.rx-ios-open .music-player{display:none!important}
 
   <div class="rx-ios-screen" id="rxScreenMacetinho">
     <div class="rx-back-bar"><button class="rx-back-btn" data-go="painel" type="button">← Voltar</button><b>Macetinho</b></div>
-    <div id="rxWeaponList"></div>
+    <div class="rx-mac-card">
+      <h3 class="rx-mac-title">Macetinho</h3>
+      <p class="rx-mac-sub">Sensis por arma com a dica de como puxar a capa com cada uma. Testa aí e vê se curte, irmão.</p>
+    </div>
+    <div class="rx-mac-card">
+      <h3 class="rx-mac-title">Sensis por arma</h3>
+      <p class="rx-mac-sub">Toca numa arma pra abrir a sensi dela. São pontos de partida no estilo de cada arma — ajusta pro teu dedo e teu celular.</p>
+      <div id="rxWeaponList"></div>
+    </div>
   </div>
 
   <div class="rx-ios-screen" id="rxScreenSalvas">
@@ -2231,6 +2239,29 @@ body.rx-ios-open .music-player{display:none!important}
 .rx-inf-row:last-child{border-bottom:0}
 .rx-inf-row span{color:#e9d5ff}.rx-inf-row b{color:#fff}
 .rx-inf-video{aspect-ratio:auto!important;object-fit:contain!important;max-height:62vh;background:#000}
+
+/* === Macetinho igual aplicativo Android === */
+#rxScreenMacetinho{overflow-x:hidden}
+#rxScreenMacetinho .rx-back-bar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+#rxScreenMacetinho .rx-back-btn{background:linear-gradient(90deg,#7c3aed,#a855f7);border:1px solid #c084fc99;border-radius:999px;padding:9px 18px;font-weight:900;box-shadow:0 8px 22px #7c3aed55}
+#rxScreenMacetinho .rx-back-bar b{font-size:1.15rem}
+.rx-mac-card{background:linear-gradient(160deg,#3b1478 0%,#24104a 45%,#150830 100%);border:1.5px solid #c084fc88;border-radius:26px;box-shadow:0 16px 38px #000a,0 0 24px #7c3aed33,inset 0 1px 0 #e9d5ff33;padding:16px 15px;margin:0 0 14px;box-sizing:border-box}
+.rx-mac-title{margin:0 0 8px;font-size:20px;font-weight:900;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#e9d5ff 55%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:10px}
+.rx-mac-title::before{content:"";width:5px;height:22px;border-radius:99px;background:linear-gradient(180deg,#d946ef,#7c3aed);box-shadow:0 0 12px #a855f7aa;flex:0 0 auto}
+.rx-mac-sub{margin:0;color:#d8ccf5;line-height:1.45;font-size:.95rem}
+.rx-weapon{background:linear-gradient(150deg,#2e1065 0%,#1b0b38 60%,#170a30 100%);border:1.5px solid #a855f777;border-radius:19px;box-shadow:0 8px 22px #0007,inset 0 1px 0 #e9d5ff24;margin-top:10px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.rx-weapon.open{border-color:#e9d5ffbb;box-shadow:0 10px 26px #0008,0 0 20px #a855f755,inset 0 1px 0 #e9d5ff33}
+.rx-weapon-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;color:#fff;padding:14px 15px;font-size:17px;font-weight:900;letter-spacing:.2px;cursor:pointer;box-sizing:border-box}
+.rx-weapon-head small{display:block;color:#c4b5fd;font-weight:600;font-size:.82rem;margin-top:2px}
+.rx-weapon-chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;color:#e9d5ff;background:linear-gradient(160deg,#7c3aed,#4c1d95);border:1px solid #c084fc99;box-shadow:0 4px 12px #0007,0 0 10px #7c3aed55;transform:rotate(90deg);transition:transform .3s;line-height:1}
+.rx-weapon.open .rx-weapon-chev{transform:rotate(-90deg)}
+.rx-weapon-body{display:none;padding:0 13px 13px}
+.rx-weapon.open .rx-weapon-body{display:block}
+.rx-weapon-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
+.rx-weapon-grid div{background:linear-gradient(160deg,#1e0b42,#120722);border:1px solid #a855f766;border-radius:14px;box-shadow:inset 0 1px 0 #e9d5ff1a;padding:9px 11px;color:#d8ccf5;font-size:.85rem;line-height:1.35;box-sizing:border-box;overflow-wrap:break-word}
+.rx-weapon-grid strong{display:block;color:#f5f0ff;text-shadow:0 0 10px #a855f766;font-size:17px;margin-top:2px}
+.rx-weapon-grid .rx-weapon-tip strong{font-size:13px;line-height:1.45;font-weight:700}
+.rx-mac-btn{display:block;width:100%;border:0;border-radius:15px;padding:14px;background:linear-gradient(90deg,#7c3aed,#a855f7 55%,#d946ef);color:#fff;font-weight:1000;letter-spacing:.6px;box-shadow:0 8px 22px #7c3aed66,0 0 16px #a855f755;cursor:pointer;box-sizing:border-box}
 </style>
 <script>
 (function(){
@@ -2395,22 +2426,34 @@ function renderInf(){
   });});
 }
 window.__rxRenderInf=renderInf;renderInf();
-/* macetinho */
-var WEP=[['Desert Eagle','Geral 190 · Ponto Vermelho 185 · Botão 45%','Puxa firme de uma vez até a cabeça.'],
-['UMP','Geral 188 · Ponto Vermelho 180 · Botão 48%','Rajada curta puxando pra cima.'],
-['M1887 (12)','Geral 195 · Ponto Vermelho 190 · Botão 42%','Um tiro, puxada seca pra cabeça.'],
-['MP40','Geral 186 · Ponto Vermelho 178 · Botão 50%','Cola no peito e sobe sem parar.'],
-['M1014','Geral 192 · Ponto Vermelho 186 · Botão 44%','Dois tiros puxando firme.'],
-['AWM','Geral 170 · Mira 4x 150 · AWM 120 · Botão 52%','Respira, mira na cabeça e atira.'],
-['AK-47','Geral 184 · Ponto Vermelho 176 · Botão 49%','Controla o recuo descendo de leve.'],
-['M4A1','Geral 182 · Ponto Vermelho 174 · Botão 50%','Rajada controlada subindo pra capa.']];
-$('rxWeaponList').innerHTML=WEP.map(function(x,i){
-  return '<button class="rx-inf" data-wep="'+i+'" type="button"><span class="ph">🔫</span><span><b>'+x[0]+'</b><small>Toca pra ver a sensi</small></span></button>'+
-  '<div class="rx-inf-body" id="rxWep'+i+'">'+x[1]+'<br><span style="color:#cdb4e8">'+x[2]+'</span></div>';}).join('');
+/* macetinho igual aplicativo Android */
+var WEP=[
+ {name:'Desert Eagle',tag:'Um tiro, uma capa',v:[185,175,160,145,80,140],btn:'52%',tip:'Puxada curta e firme, sem arrastar demais. Mira no pescoço e sobe um tiquinho.'},
+ {name:'UMP',tag:'De perto, puxada rápida',v:[190,185,170,150,80,150],btn:'55%',tip:'Cola no inimigo e puxa rápido em meia-lua. De perto ela sobe fácil pra cabeça.'},
+ {name:'M1887 (12)',tag:'Dois tiros e gelo',v:[188,180,165,148,78,148],btn:'54%',tip:'Primeiro tiro no peito subindo, segundo já na cabeça. Depois gelo rápido.'},
+ {name:'MP40',tag:'Rush sem medo',v:[192,188,172,152,80,152],btn:'56%',tip:'Sensi alta pra girar junto com o inimigo. Puxada contínua, sem soltar o botão.'},
+ {name:'M1014',tag:'12 automática',v:[186,178,162,146,78,144],btn:'53%',tip:'Segura o tiro subindo devagarinho. Se passar da cabeça, baixa 5 do Ponto vermelho.'},
+ {name:'AWM',tag:'Um tiro de longe',v:[170,160,150,140,95,120],btn:'50%',tip:'Scope controlado pra não tremer. Respira, mira na cabeça e clica uma vez só.'},
+ {name:'AK-47',tag:'Dano bruto, recuo forte',v:[178,168,155,142,82,132],btn:'52%',tip:'Puxa pra baixo um pouquinho enquanto atira pra segurar o recuo, depois sobe pra capa.'},
+ {name:'M4A1',tag:'Equilíbrio total',v:[182,172,160,148,85,138],btn:'52%',tip:'Boa pra tudo: rajada curta de longe, puxada firme de perto.'}];
+var WLABELS=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Olhadinha'];
+$('rxWeaponList').innerHTML=WEP.map(function(w,i){
+  return '<div class="rx-weapon" id="rxWep'+i+'"><button class="rx-weapon-head" data-wep="'+i+'" type="button"><span>'+w.name+'<small>'+w.tag+'</small></span><span class="rx-weapon-chev">›</span></button>'+
+  '<div class="rx-weapon-body"><div class="rx-weapon-grid">'+
+  w.v.map(function(n,j){return '<div>'+WLABELS[j]+'<strong>'+n+'</strong></div>';}).join('')+
+  '<div>Botão de atirar<strong>'+w.btn+'</strong></div><div class="rx-weapon-tip">Dica de puxada<strong>'+w.tip+'</strong></div></div>'+
+  '<button class="rx-mac-btn" data-wepcopy="'+i+'" type="button">COPIAR SENSI</button></div></div>';}).join('');
 document.querySelectorAll('[data-wep]').forEach(function(b){b.addEventListener('click',function(){
-  var body=$('rxWep'+b.getAttribute('data-wep')),was=body.classList.contains('open');
-  document.querySelectorAll('#rxWeaponList .rx-inf-body').forEach(function(x){x.classList.remove('open');});
-  if(!was)body.classList.add('open');});});
+  var card=$('rxWep'+b.getAttribute('data-wep')),was=card.classList.contains('open');
+  document.querySelectorAll('#rxWeaponList .rx-weapon.open').forEach(function(x){x.classList.remove('open');});
+  if(!was)card.classList.add('open');});});
+document.querySelectorAll('[data-wepcopy]').forEach(function(b){b.addEventListener('click',function(e){
+  e.stopPropagation();var w=WEP[+b.getAttribute('data-wepcopy')];
+  var txt=w.name+'\n'+w.v.map(function(n,j){return WLABELS[j]+': '+n;}).join('\n')+'\nBotão de atirar: '+w.btn+'\n'+w.tip;
+  function done(){toast('Sensi da arma copiada 💜');}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}ta.remove();done();}
+});});
 /* salvas */
 function renderSaved(){
   var a=[];try{a=JSON.parse(localStorage.getItem('rx_ios_saved')||'[]');}catch(e){}
