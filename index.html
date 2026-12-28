@@ -811,9 +811,9 @@
   .rx-ios-tab .rx-ios-ava{width:58px;height:58px;margin:-26px auto 2px;display:block;box-shadow:0 0 0 3px #121218,0 12px 26px rgba(161,0,242,.5)}
 
   /* Lite iPhone igual aplicativo, sem musica */
-  .rx-add-home{display:none;margin:14px 0 4px;background:linear-gradient(135deg,#2a0a4a,#16042e);border:2px solid #b45cff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 0 26px rgba(180,92,255,.45)}
+  .rx-add-home{display:block;margin:26px 0 4px;padding:26px 18px;background:linear-gradient(135deg,#2a0a4a,#16042e);border:2px solid #b45cff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 0 26px rgba(180,92,255,.45)}
   .rx-add-home.show{display:block}
-  .rx-add-home .blink{display:block;font-size:1.12rem;font-weight:1000;letter-spacing:.06em;color:#e0aaff;animation:rxHomeBlink 1s infinite}
+  .rx-add-home .blink{display:block;font-size:1.38rem;line-height:1.25;font-weight:1000;letter-spacing:.06em;color:#e0aaff;animation:rxHomeBlink 1s infinite}
   @keyframes rxHomeBlink{0%,100%{opacity:1;text-shadow:0 0 14px #b45cff}50%{opacity:.35;text-shadow:none}}
   html:not(.rich) .rx-add-home .blink{animation:rxHomeBlink 1s infinite !important}
   .rx-add-home p{color:#e9d5ff;line-height:1.55;margin:10px 0 0}
@@ -1824,14 +1824,19 @@
       <div class="rx-ios-logo">RX <span>Sensi</span></div>
       <span style="width:82px"></span>
     </div>
-    <div class="rx-add-home" id="rxAddHome">
+    <div class="rx-ios-screen" id="rxScreenAddHome">
+    <div class="rx-add-home show" id="rxAddHome">
       <span class="blink">📲 ADICIONAR A TELA INICIAL</span>
       <img src="apple-touch-icon.png" alt="Ícone RX Sensi" />
       <p>Pra ficar igual aplicativo no teu iPhone:<br><b>1.</b> Abre no <b>Safari</b> &nbsp; <b>2.</b> Toca em <b>Compartilhar</b> ⬆️<br><b>3.</b> Rola e toca <b>Adicionar à Tela de Início</b><br><b>4.</b> Confirma <b>RX Sensi</b> 💜</p>
-      <p>Depois é só apertar no ícone RX Sensi na tela inicial.</p>
+      <p>Depois é só apertar no ícone <b>RX Sensi</b> na tela inicial — é por lá que tu entra direto nessa aba, igual aplicativo 💜</p>
+      <p>Abriu pelo Instagram/TikTok e não achou a opção? Ela só aparece no <b>Safari</b> — copia o link e abre lá.</p>
+      <button class="rx-ios-btn ghost" id="rxCopyLink" type="button">📋 Copiar link pra abrir no Safari</button>
+      <button class="rx-ios-btn" id="rxAddHomeContinue" type="button">CONTINUAR PRA CAPA 💜</button>
+    </div>
     </div>
 
-    <div class="rx-ios-screen active" id="rxScreenCapa">
+    <div class="rx-ios-screen" id="rxScreenCapa">
       <div class="rx-capa">
         <div class="rx-capa-art"><b>RX <span>Sensi</span></b></div>
         <p class="rx-ios-note">Jogue limpo. Jogue RX ⚡</p>
@@ -1927,11 +1932,19 @@
   }
   var standalone=false;
   try{ standalone=!!navigator.standalone || window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
+  function showInitial(id){
+    var ids=['rxScreenAddHome','rxScreenCapa','rxScreenPainel','rxScreenConta','rxScreenSensi','rxScreenInfluencers','rxScreenOtimizacao'];
+    ids.forEach(function(x){ var el=document.getElementById(x); if(el) el.classList.toggle('active',x===id); });
+    var tabs=document.getElementById('rxIosTabs');
+    if(tabs) tabs.style.display=(id==='rxScreenAddHome'||id==='rxScreenCapa')?'none':'flex';
+  }
   function openApp(){
     stopMusic();
     app.classList.add('open'); document.body.classList.add('rx-ios-open');
-    var add=document.getElementById('rxAddHome');
-    if(add) add.classList.toggle('show',(isIPhone||owner)&&!standalone);
+    var entered=false;
+    try{ entered=localStorage.getItem('rx_ios_app_entered')==='1'; }catch(e){}
+    if(standalone) showInitial(entered?'rxScreenPainel':'rxScreenCapa');
+    else showInitial('rxScreenAddHome');
     app.scrollTop=0;
   }
   if(isIPhone&&standalone) openApp();
@@ -1942,7 +1955,7 @@
   document.getElementById('rxIosBack').addEventListener('click',function(){
     app.classList.remove('open'); document.body.classList.remove('rx-ios-open');
   });
-  var screens={capa:'rxScreenCapa',painel:'rxScreenPainel',conta:'rxScreenConta',sensi:'rxScreenSensi',influencers:'rxScreenInfluencers',otimizacao:'rxScreenOtimizacao'};
+  var screens={addhome:'rxScreenAddHome',capa:'rxScreenCapa',painel:'rxScreenPainel',conta:'rxScreenConta',sensi:'rxScreenSensi',influencers:'rxScreenInfluencers',otimizacao:'rxScreenOtimizacao'};
   function showScreen(name){
     Object.keys(screens).forEach(function(k){
       var el=document.getElementById(screens[k]); if(el) el.classList.toggle('active',k===name);
@@ -1959,9 +1972,22 @@
       pass.classList.remove('shake'); void pass.offsetWidth; pass.classList.add('shake');
       if(msgEl) msgEl.textContent='Senha errada, tenta de novo 💜'; return;
     }
+    try{ localStorage.setItem('rx_ios_app_entered','1'); }catch(e){}
     document.getElementById('rxIosTabs').style.display='flex';
     showScreen('painel');
   }
+  var contBtn=document.getElementById('rxAddHomeContinue');
+  if(contBtn) contBtn.addEventListener('click',function(){ showScreen('capa'); });
+  var copyBtn=document.getElementById('rxCopyLink');
+  if(copyBtn) copyBtn.addEventListener('click',function(){
+    var url=location.href.split('#')[0];
+    function done(){ copyBtn.textContent='✅ Link copiado — abre no Safari'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){}); }
+    else{
+      var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
+    }
+  });
   var enterBtn=document.getElementById('rxIosEnter');
   if(enterBtn) enterBtn.addEventListener('click',enterPanel);
   var passInput=document.getElementById('rxIosPass');
