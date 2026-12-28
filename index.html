@@ -314,16 +314,29 @@
   }
   @keyframes readyIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   .link-ready .arrow-circle{
-    position:relative;flex:none;width:62px;height:62px;border-radius:50%;display:grid;align-items:center;justify-items:center;
-    background:#fff;color:#5b12c9;
+    position:relative;flex:none;width:64px;height:64px;aspect-ratio:1;border-radius:50%;
+    display:grid;align-items:center;justify-items:center;color:#fff;
+    background:radial-gradient(circle at 32% 26%,#f3dcff 0%,#d9a8ff 24%,#a64dff 52%,#7b1fe0 76%,#4c0da8 100%);
+    border:2px solid rgba(243,220,255,.95);
+    box-shadow:0 10px 26px rgba(43,5,92,.48),0 0 22px rgba(217,168,255,.72),inset 0 2px 5px rgba(255,255,255,.72),inset 0 -9px 16px rgba(43,5,92,.42);
+    animation:arrowBallPulse 1.6s ease-in-out infinite;
+  }
+  .link-ready .arrow-circle::before{
+    content:"";position:absolute;top:7px;left:12px;width:22px;height:13px;border-radius:50%;
+    background:rgba(255,255,255,.48);filter:blur(2px);transform:rotate(-24deg);pointer-events:none;
   }
   .link-ready .arrow-circle::after{
-    content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;
-    border:3px solid rgba(227,194,255,.8);pointer-events:none;
+    content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border-radius:50%;
+    border:3px solid rgba(227,194,255,.85);pointer-events:none;
     animation:arrowPulse 1.5s ease-out infinite;
   }
-  .link-ready .arrow-circle svg{animation:arrowBounce 1.1s ease-in-out infinite}
-  @keyframes arrowBounce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+  .link-ready .arrow-circle svg{
+    position:relative;z-index:1;display:block;
+    filter:drop-shadow(0 3px 4px rgba(43,5,92,.5));
+    animation:arrowBounce 1.1s ease-in-out infinite;
+  }
+  @keyframes arrowBallPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  @keyframes arrowBounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
   @keyframes arrowPulse{
     0%{transform:scale(1);opacity:.9}
     100%{transform:scale(1.45);opacity:0}
@@ -360,7 +373,7 @@
     .music-player .track-sub{font-size:.74rem;margin-top:1px}
     .music-player .progress-row{margin-top:6px}
     .music-player .time{font-size:.64rem}
-    .music-player .play-btn{width:46px;height:46px}
+    .music-player .play-btn{width:36px;height:36px}
   }
   .music-player .cover{
     flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:50% 22%;
@@ -392,17 +405,20 @@
     width:14px;height:14px;border-radius:50%;background:#fff;border:none;
     box-shadow:0 2px 10px rgba(0,0,0,.55),0 0 12px rgba(180,92,255,.8);
   }
-  /* botão redondo de play/pause, igual ao do Spotify (branco, ícone preto) */
+  /* botãozinho de play/pause: menor, só a bordinha roxa com o
+     ícone dentro — sem círculo branco grande em volta */
   .music-player .play-btn{
-    flex:none;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
-    display:grid;align-items:center;justify-items:center;background:#fff;color:#12061f;
-    box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 24px rgba(180,92,255,.55);
+    flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
+    display:grid;align-items:center;justify-items:center;
+    background:rgba(139,46,255,.14);color:#e9ccff;
+    border:2px solid #b45cff;
+    box-shadow:0 0 14px rgba(180,92,255,.45),inset 0 0 10px rgba(139,46,255,.25);
     transition:transform .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .music-player .play-btn:hover{transform:scale(1.06)}
   .music-player .play-btn:active{transform:scale(.96)}
-  .music-player .play-btn svg{display:block}
+  .music-player .play-btn svg{display:block;width:17px;height:17px}
   .music-player .play-btn .icon-pause{display:none}
   .music-player.playing .play-btn .icon-pause{display:block}
   .music-player.playing .play-btn .icon-play{display:none}
@@ -428,7 +444,7 @@
     box-shadow:0 0 12px rgba(180,92,255,.9);pointer-events:none;
   }
   .music-player .count-badge{
-    flex:none;width:42px;height:42px;border-radius:50%;
+    flex:none;width:36px;height:36px;border-radius:50%;
     display:grid;align-items:center;justify-items:center;
     font-family:"Archivo Black",sans-serif;font-size:1.15rem;line-height:1;color:#fff;
     background:linear-gradient(135deg,#b45cff,#5b12c9);
@@ -439,7 +455,7 @@
   .music-player .count-badge[hidden]{display:none}
   @keyframes countPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
   @media(max-width:899px){
-    .music-player .count-badge{width:38px;height:38px;font-size:1.02rem}
+    .music-player .count-badge{width:34px;height:34px;font-size:.95rem}
   }
 
   .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;padding:0;list-style:none}
@@ -489,7 +505,7 @@
     .link-gen .ring-wrap svg{width:54px;height:54px}
     .link-gen .count-num{font-size:1.2rem}
     .link-ready{min-height:76px;padding:10px 18px 10px 12px}
-    .link-ready .arrow-circle{width:56px;height:56px}
+    .link-ready .arrow-circle{width:58px;height:58px}
     .phone{width:68vw;max-width:258px}
     .phone-stage{margin-top:8px;padding-bottom:26px}
   }
@@ -646,7 +662,7 @@
      Depois da contagem aparecem os dois caminhos: Android baixa o
      APK oficial; iPhone abre a versão web (iPhone não instala APK,
      então nada é instalado — sem arquivo, sem vírus). */
-  .link-ready{flex-direction:column;align-items:stretch;max-width:520px;cursor:default}
+  .link-ready{cursor:pointer}
   .link-ready .ready-head{display:flex;align-items:center;gap:14px}
   .platform-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   @media(max-width:420px){.platform-links{grid-template-columns:1fr}}
@@ -986,29 +1002,15 @@
               <span class="gen-bar" aria-hidden="true"><i id="genBar"></i></span>
             </span>
           </div>
-          <div class="link-ready" id="linkReady" hidden>
-            <span class="ready-head">
-              <span class="arrow-circle" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="m5 13 7 7 7-7"/></svg>
-              </span>
-              <span>
-                <span class="big">LINKS GERADOS! 🔥</span>
-                <span class="small" id="readySmall">Escolhe o teu aparelho:</span>
-              </span>
+          <a class="link-ready" id="linkReady" href="#download-final" hidden aria-label="Link gerado! Toca na setinha pra baixar">
+            <span class="arrow-circle" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.15 3.9h3.7v7.15h4.35c.82 0 1.26.96.72 1.57l-6.2 7.02a1.02 1.02 0 0 1-1.44 0l-6.2-7.02c-.54-.61-.1-1.57.72-1.57h4.35z"/></svg>
             </span>
-            <span class="platform-links">
-              <a class="platform-link" data-platform="android" href="https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Sensi.apk" target="_blank" rel="noopener">
-                <span class="platform-badge">Teu aparelho ✓</span>
-                <span class="p-name"><span class="phone-icon android" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><circle cx="12" cy="6" r="1" fill="currentColor" stroke="none"/><path d="M10 18.6h4"/></svg></span>ANDROID</span>
-                <span class="p-sub">Baixar o APK oficial direto</span>
-              </a>
-              <a class="platform-link" data-platform="iphone" href="#iphone">
-                <span class="platform-badge">Teu aparelho ✓</span>
-                <span class="p-name"><span class="phone-icon iphone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="3"/><rect x="10" y="5" width="4" height="1.7" rx=".85" fill="currentColor" stroke="none"/><path d="M17 8v3M10.5 18.8h3"/></svg></span>iPHONE</span>
-                <span class="p-sub">Abrir a versão web — sem instalar nada</span>
-              </a>
+            <span>
+              <span class="big">LINK GERADO! 🔥</span>
+              <span class="small">Toca na setinha pra baixar 💜</span>
             </span>
-          </div>
+          </a>
           <script>
             // Contagem de 10 segundos começando AGORA, neste scriptzinho
             // logo depois do bloco — sem esperar o resto da página
@@ -1089,7 +1091,7 @@
           <noscript><style>.link-gen{display:none !important}.link-ready{display:flex !important}.iphone-version:target{display:block !important}</style></noscript>
           <a class="btn-ghost" href="#funcoes">Ver as funções ↓</a>
         </div>
-        <p class="download-note">Quando os links aparecerem, escolhe o teu aparelho: <strong>Android</strong> baixa o <strong>RX Sensi.apk oficial</strong> direto do download direto (cai nos Downloads/arquivos, é só abrir e instalar); <strong>iPhone</strong> abre a <strong>versão iPhone</strong> — iPhone não instala APK, então nada é instalado e não tem arquivo pra dar vírus. 💜</p>
+        <p class="download-note">Quando o link gerar, toca na setinha e escolhe o teu aparelho lá embaixo: <strong>Android</strong> baixa o <strong>RX Sensi.apk oficial</strong> direto do download direto (cai nos Downloads/arquivos, é só abrir e instalar); <strong>iPhone</strong> abre a <strong>versão iPhone</strong> — iPhone não instala APK, então nada é instalado e não tem arquivo pra dar vírus. 💜</p>
         <ul class="chips">
           <li><b>Sensi IA</b> guiada</li>
           <li><b>Calibração RX</b> anti-tremida</li>
@@ -1569,6 +1571,7 @@
   var attemptSeq = 0;
   var lastTime = -1;
   var lastAdvanceAt = 0;
+  var countdownDone = false; // depois dos 5s, tocar na tela liga/desliga
 
   function fadeTo(target, ms, done) {
     if (fadeTimer) clearInterval(fadeTimer);
@@ -1617,7 +1620,7 @@
       if (countBadge) countBadge.hidden = true;
       playBtn.setAttribute('aria-pressed', 'false');
       playBtn.setAttribute('aria-label', 'Tocar a música');
-      trackSub.textContent = 'Toca pra ouvir a música 🎧';
+      trackSub.textContent = 'Toca na tela pra ouvir a música 🎧';
     } else if (state === 'error') {
       player.classList.remove('playing');
       player.classList.remove('counting');
@@ -1631,7 +1634,7 @@
       if (countBadge) countBadge.hidden = true;
       playBtn.setAttribute('aria-pressed', 'false');
       playBtn.setAttribute('aria-label', 'Tocar a música');
-      trackSub.textContent = 'RX Sensi · pausada';
+      trackSub.textContent = 'Pausada · toca na tela pra ouvir';
     }
   }
 
@@ -1709,6 +1712,7 @@
 
   function attemptPlay() {
     if (!audio) return;
+    countdownDone = true;
     cancelCountdown();
     userPaused = false;
     wantPlaying = true;
@@ -1750,11 +1754,63 @@
   }
 
   function toggleMusic() {
-    // O botão só pausa o que está realmente tocando (tempo
-    // andando). Contando, carregando, bloqueada ou pausada:
-    // apertar despausa — nunca fecha a música por engano.
-    if (state === 'playing' && reallyPlaying()) { pauseMusic(); }
+    // Tocando (ou começando a tocar): pausa. Parada/bloqueada/
+    // pausada: toca. Vale pro botãozinho e pro toque na tela.
+    if (!audio.paused && (state === 'playing' || state === 'starting')) { pauseMusic(); }
     else { attemptPlay(); }
+  }
+
+  // Pausa imediata ao sair da página (segundo plano): a música
+  // NÃO continua rodando escondida e não volta sozinha — pra
+  // ouvir de novo, a pessoa toca na tela (ou no botãozinho).
+  function pauseForBackground() {
+    if (!audio) return;
+    attemptSeq++;
+    if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    cancelCountdown();
+    countdownDone = true;
+    userPaused = true;
+    wantPlaying = false;
+    state = 'paused';
+    try { audio.pause(); } catch (e) {}
+    setUi();
+  }
+
+  // Depois da contagem de 5s: tocar 1x na tela toca, tocar de
+  // novo pausa, tocar de novo toca — e assim vai. Só conta como
+  // toque se o dedo quase não andou (rolar a página não mexe na
+  // música) e fora de botões/links/campos/player, pra não
+  // atrapalhar baixar, abrir o iPhone nem as funções.
+  var tapStart = null;
+  var lastTapToggleAt = 0;
+  function tapIgnored(target) {
+    return !target || !!closestEl(target,
+      '#musicPlayer, a, button, input, select, textarea, label, [role="button"], .lock-toast');
+  }
+  function tapDown(e) {
+    if (!countdownDone || tapIgnored(e.target)) { tapStart = null; return; }
+    var t = (e.touches && e.touches[0]) || e;
+    tapStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+  }
+  function tapUp(e) {
+    if (!countdownDone || !tapStart || tapIgnored(e.target)) { tapStart = null; return; }
+    var t = (e.changedTouches && e.changedTouches[0]) || e;
+    var moved = Math.max(Math.abs(t.clientX - tapStart.x),
+                         Math.abs(t.clientY - tapStart.y));
+    var held = Date.now() - tapStart.at;
+    tapStart = null;
+    if (moved > 14 || held > 600) return; // foi rolagem/segurar, não toque
+    // pointerup + touchend do mesmo toque não podem alternar 2x
+    if (Date.now() - lastTapToggleAt < 450) return;
+    lastTapToggleAt = Date.now();
+    toggleMusic();
+  }
+  function armScreenTap() {
+    document.addEventListener('pointerdown', tapDown, true);
+    document.addEventListener('pointerup', tapUp, true);
+    document.addEventListener('touchstart', tapDown, true);
+    document.addEventListener('touchend', tapUp, true);
   }
 
   // Primeiro toque em qualquer lugar completa o despausar quando
@@ -1768,18 +1824,8 @@
     disarmFirstTouch();
     attemptPlay();
   }
-  function armFirstTouch() {
-    document.addEventListener('pointerdown', firstTouch, true);
-    document.addEventListener('touchstart', firstTouch, true);
-    document.addEventListener('click', firstTouch, true);
-    document.addEventListener('keydown', firstTouch, true);
-  }
-  function disarmFirstTouch() {
-    document.removeEventListener('pointerdown', firstTouch, true);
-    document.removeEventListener('touchstart', firstTouch, true);
-    document.removeEventListener('click', firstTouch, true);
-    document.removeEventListener('keydown', firstTouch, true);
-  }
+  function armFirstTouch() { /* toque na tela (acima) cuida disso */ }
+  function disarmFirstTouch() { /* idem */ }
 
   // Contagem de 5 segundos do lado do player pra despausar:
   // baseada no relógio (não atrasa em aparelho fraco) e a
@@ -1851,10 +1897,13 @@
       }
     });
     audio.addEventListener('pause', function () {
-      // pausou por fora (sistema, sair da aba): não fecha a
-      // música — fica esperando o toque/voltar pra despausar
+      // pausou por fora (sistema/segundo plano): fica pausada,
+      // esperando a pessoa tocar na tela pra ouvir de novo
       if (!userPaused && (state === 'playing' || state === 'starting')) {
-        markBlocked();
+        userPaused = true;
+        wantPlaying = false;
+        state = 'paused';
+        setUi();
       }
     });
     audio.addEventListener('error', function () {
@@ -1862,16 +1911,13 @@
       state = 'error';
       setUi();
     }, true);
-    // Sair e voltar não fecha a música: se a contagem venceu
-    // fora da tela, despausa ao voltar; se o sistema pausou,
-    // tenta retomar (e se bloquear, o primeiro toque completa)
-    function onReturn() {
-      if (document.hidden || userPaused) return;
-      if (state === 'counting') tickCountdown();
-      else if (state === 'blocked' && audio.paused) attemptPlay();
-    }
-    document.addEventListener('visibilitychange', onReturn);
-    window.addEventListener('pageshow', onReturn);
+    // Segundo plano: pausa na hora e não continua rodando.
+    // Ao voltar, NÃO retoma sozinha — só com toque na tela.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseForBackground();
+    });
+    window.addEventListener('pagehide', pauseForBackground);
+    armScreenTap();
     paintProgress();
     if (!audio.paused && audio.currentTime > 0) {
       // já estava tocando de verdade: sem contagem repetida
@@ -1900,12 +1946,6 @@
     each(document.querySelectorAll('[data-platform="' + myPlatform + '"]'), function (el) {
       el.classList.add('recommended');
     });
-    var readySmall = document.getElementById('readySmall');
-    if (readySmall) {
-      readySmall.textContent = isIPhone
-        ? 'Detectamos teu iPhone 🍎 — usa o link dele:'
-        : 'Detectamos teu Android 🤖 — usa o link dele:';
-    }
   }
 
   // Gerador da versão iPhone (web): monta a sensi pelo estilo, pelo
