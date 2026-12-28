@@ -829,6 +829,29 @@
   .rx-list{text-align:left;line-height:1.65;color:#e9d5ff}
   .rx-ios-tabs .rx-ios-tab{font-size:.68rem;padding:10px 1px 14px}
   .rx-ios-tab.center{font-size:.72rem}
+
+/* iPhone igual aplicativo */
+.rx-ios-open .music-player{display:none!important}
+.rx-ios-inner{padding:0 16px 96px;max-width:520px}
+.rx-ios-head{position:sticky;top:0;z-index:5;margin:0 -16px;padding:14px 18px 22px;background:linear-gradient(180deg,#7b2cbf,#5a189a);border-radius:0 0 50% 50%/0 0 26px 26px;align-items:flex-start}
+.rx-ios-dots{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;font-weight:900;letter-spacing:2px}
+.rx-ios-logo{font-size:2rem;font-style:italic}
+.rx-ios-owner{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;font-size:10px;font-weight:900}
+.rx-ios-owner .rx-ios-ava{width:52px;height:52px}
+.rx-ios-back{position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9002}
+.rx-capa{padding-top:16px;text-align:center}
+.rx-pass-label{display:block;text-align:left;font-weight:900;letter-spacing:.08em;margin:16px 2px 8px}
+.rx-pass{width:100%;box-sizing:border-box;padding:16px;border-radius:16px;border:1.5px solid #c084fc;background:rgba(255,255,255,.07);color:#fff;font-size:16px;text-align:center}
+.rx-pass::placeholder{color:#e9d5ff;letter-spacing:.14em;font-weight:800}
+.rx-ios-on{width:168px!important;height:168px!important;aspect-ratio:auto;font-size:42px!important;border:3px solid #7c3aed!important;color:#c4b5fd;background:radial-gradient(circle at 50% 35%,#2e1065,#0b0418 72%)!important;box-shadow:0 0 0 10px rgba(124,58,237,.14),0 20px 45px rgba(0,0,0,.6)!important}
+.rx-ios-on.on{color:#fff;border-color:#e9d5ff!important;background:radial-gradient(circle at 50% 35%,#c084fc,#7c3aed 58%,#3b0764)!important;box-shadow:0 0 38px #a855f7,0 0 0 10px rgba(168,85,247,.2)!important}
+.rx-ios-sheet{position:fixed;inset:auto 0 0 0;z-index:9003;background:#17102b;color:#fff;border-radius:26px 26px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .28s;box-shadow:0 -18px 50px rgba(0,0,0,.55)}
+.rx-ios-sheet.open{transform:none}
+.rx-ios-sheet h3{margin:6px 0 14px}
+.rx-ios-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rx-ios-sheet-grid button{border:1px solid rgba(199,125,255,.4);background:rgba(255,255,255,.06);color:#fff;border-radius:18px;padding:18px 10px;font-weight:900}
+.rx-ios-sheet-back{position:fixed;inset:0;z-index:9002;background:rgba(0,0,0,.45);display:none}
+.rx-ios-sheet-back.open{display:block}
 </style>
 <script>
   // Decide ANTES de pintar: aparelho antigo e navegador
@@ -1822,9 +1845,9 @@
 <section class="rx-ios-app" id="rxIosApp" aria-label="RX Sensi iPhone">
   <div class="rx-ios-inner">
     <div class="rx-ios-head">
-      <button class="rx-ios-back" id="rxIosBack" type="button">← Voltar</button>
+      <button class="rx-ios-dots" id="rxIosDots" type="button" aria-label="Outras funções">•••</button><button class="rx-ios-back" id="rxIosBack" type="button">← Voltar</button>
       <div class="rx-ios-logo">RX <span>Sensi</span></div>
-      <span style="width:82px"></span>
+      <button class="rx-ios-owner" data-go="conta" type="button"><span class="rx-ios-ava"></span>Dono do app</button>
     </div>
     <div class="rx-ios-screen" id="rxScreenAddHome">
     <div class="rx-add-home show" id="rxAddHome">
@@ -1842,7 +1865,7 @@
         <div class="rx-capa-art" role="img" aria-label="Capa RX Sensi"></div>
         <div class="rx-capa-brand">RX <span>Sensi</span></div>
         <p class="rx-ios-note">Jogue limpo. Jogue RX ⚡</p>
-        <input class="rx-pass" id="rxIosPass" type="password" inputmode="numeric" autocomplete="off" placeholder="🔒 DIGITE A SENHA" aria-label="Senha" />
+        <label class="rx-pass-label" for="rxIosPass">DIGITE A SENHA</label><input class="rx-pass" id="rxIosPass" type="password" inputmode="numeric" autocomplete="off" placeholder="🔒 Sua senha" aria-label="Senha" />
         <button class="rx-ios-btn" id="rxIosEnter" type="button">ENTRAR</button>
         <p class="rx-ios-note" id="rxIosPassMsg"></p>
       </div>
@@ -1901,6 +1924,7 @@
       </div>
     </div>
 
+    <div class="rx-ios-sheet-back" id="rxIosSheetBack"></div><div class="rx-ios-sheet" id="rxIosSheet"><h3>Outras funções</h3><div class="rx-ios-sheet-grid"><button data-go="painel" type="button">🎯 Calibração RX</button><button data-go="painel" type="button">🔫 Macetinho</button><button data-go="otimizacao" type="button">⚙️ Ajustes</button><button data-go="conta" type="button">💾 Salvas / Conta</button></div></div>
     <nav class="rx-ios-tabs" id="rxIosTabs" aria-label="Abas RX Sensi iPhone" style="display:none">
       <button class="rx-ios-tab active" data-go="painel" type="button">Painel</button>
       <button class="rx-ios-tab" data-go="conta" type="button">Conta</button>
@@ -1935,7 +1959,7 @@
     if(tabs) tabs.style.display=(id==='rxScreenAddHome'||id==='rxScreenCapa')?'none':'flex';
   }
   function openApp(){
-    if(window.__rxKeepMusicPlaying) window.__rxKeepMusicPlaying();
+    window.__rxMusicWant=false; document.querySelectorAll('audio').forEach(function(a){try{a.pause();}catch(e){}});
     app.classList.add('open'); document.body.classList.add('rx-ios-open');
     var entered=false;
     try{ entered=localStorage.getItem('rx_ios_app_entered')==='1'; }catch(e){}
@@ -1984,6 +2008,7 @@
       ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
     }
   });
+  var dots=document.getElementById('rxIosDots'),sheet=document.getElementById('rxIosSheet'),sback=document.getElementById('rxIosSheetBack');function closeSheet(){if(sheet)sheet.classList.remove('open');if(sback)sback.classList.remove('open');}if(dots)dots.addEventListener('click',function(){if(sheet)sheet.classList.add('open');if(sback)sback.classList.add('open');});if(sback)sback.addEventListener('click',closeSheet);document.querySelectorAll('#rxIosSheet [data-go]').forEach(function(b){b.addEventListener('click',closeSheet);});
   var enterBtn=document.getElementById('rxIosEnter');
   if(enterBtn) enterBtn.addEventListener('click',enterPanel);
   var passInput=document.getElementById('rxIosPass');
@@ -2077,5 +2102,5 @@
   }
 })();
 </script>
-</body>
+<script>/*rxIosGuard*/document.addEventListener('play',function(e){if(document.body.classList.contains('rx-ios-open')&&e.target&&e.target.tagName==='AUDIO'){e.target.pause();}},true);</script></body>
 </html>
