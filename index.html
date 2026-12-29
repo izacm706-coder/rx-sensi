@@ -2337,6 +2337,7 @@ function show(name){
 }
 function stopMusic(){window.__rxMusicWant=false;document.querySelectorAll('audio').forEach(function(a){try{a.pause();}catch(e){}});}
 function openApp(){
+  try{if(!sessionStorage.getItem('rx_count_iphone_session')){sessionStorage.setItem('rx_count_iphone_session','1');if(window.__rxCount)window.__rxCount('iphone_opens');}}catch(e){}
   stopMusic();app.classList.add('open');document.body.classList.add('rx-ios-open');
   var entered=false;try{entered=localStorage.getItem('rx_ios_app_entered')==='1';}catch(e){}
   if(standalone)show(entered?'painel':'capa');else show('addhome');
@@ -2579,5 +2580,17 @@ $('rxIosReset').addEventListener('click',startChat);
 })();
 </script>
 <script>/*rxIosGuard*/document.addEventListener('play',function(e){if(document.body.classList.contains('rx-ios-open')&&e.target&&e.target.tagName==='AUDIO'){e.target.pause();}},true);</script>
+<script id="rxCounter59">(function(){try{
+var NS="rx-sensi-3106b6932c76b57bae8d9834afb1a39d",B="https://abacus.jasoncameron.dev/hit/"+NS+"/";
+function hit(k){try{fetch(B+k,{mode:"cors",cache:"no-store",keepalive:true}).catch(function(){});}catch(e){}}
+function once(store,key,event){try{if(!store.getItem(key)){store.setItem(key,"1");hit(event);}}catch(e){}}
+window.__rxCount=hit;
+var owner=false;try{owner=/[?&]dono=1/.test(location.search)||localStorage.getItem("rx_owner_mode")==="1";}catch(e){}
+if(owner)return;
+
+once(sessionStorage,"rx_count_visit_session","link_visits");
+once(localStorage,"rx_count_visit_unique","link_unique");
+var d=document.getElementById("finalDownload");if(d)d.addEventListener("click",function(){hit("android_downloads");});
+}catch(e){}})();</script>
 </body>
 </html>
