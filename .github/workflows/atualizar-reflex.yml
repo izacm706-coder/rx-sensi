@@ -1,0 +1,33 @@
+name: Atualizar para RX Reflex 4.6
+on:
+  push:
+    paths:
+      - '.github/workflows/atualizar-reflex.yml'
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar nome, bio, versao e download no index.html
+        run: |
+          perl -0pi -e 's#releases/download/v4\.4/RX\.Sensi\.apk#releases/download/v4.6/RX.Reflex.apk#g' index.html
+          perl -0pi -e 's/RX SENSI/RX REFLEX/g; s/RX Sensi/RX Reflex/g; s/RX\.Sensi\.apk/RX.Reflex.apk/g' index.html
+          perl -0pi -e 's/VERS\x{c3}\x{83}O 4\.5/VERS\x{c3}\x{83}O 4.6/g; s/vers\x{c3}\x{a3}o 4\.5/vers\x{c3}\x{a3}o 4.6/g' index.html
+          perl -0pi -e 's/otimiza\x{c3}\x{a7}\x{c3}\x{a3}o inteligente para qualquer celular\./otimiza\x{c3}\x{a7}\x{c3}\x{a3}o inteligente para qualquer celular \x{e2}\x{80}\x{94} com RX Pixel 2.3 dentro do app./g' index.html
+          echo "--- conferindo ---"
+          grep -o 'RX REFLEX' index.html | wc -l
+          grep -o 'RX Reflex' index.html | wc -l
+          grep -o 'releases/download/v4.6/RX.Reflex.apk' index.html | wc -l
+          grep -o 'RX Pixel 2.3 dentro do app' index.html | wc -l
+          grep -c 'RX Sensi' index.html || true
+          grep -c 'RX SENSI' index.html || true
+      - name: Commit e remover workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/atualizar-reflex.yml
+          git add index.html
+          git commit -m "Atualizar pagina para RX REFLEX 4.6 (RX Pixel 2.3 dentro do app)"
+          git push
