@@ -2127,5 +2127,5 @@ once(sessionStorage,"rx_count_visit_session","link_visits");
 once(localStorage,"rx_count_visit_unique","link_unique");
 var d=document.getElementById("finalDownload");if(d)d.addEventListener("click",function(){hit("android_downloads");});
 }catch(e){}})();</script>
-</body>
+<script id="rx-reflex-ajuste">(function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var t=n.nodeValue;if(t.indexOf('SENSI')>-1)n.nodeValue=t.replace(/SENSI/g,'REFLEX');else if(t.trim()==='Sensi')n.nodeValue=t.replace('Sensi','Reflex');else if(t.indexOf('DOWNLOAD OFICIAL')>-1&&t.indexOf('4.6')<0)n.nodeValue=t.replace('DOWNLOAD OFICIAL','DOWNLOAD OFICIAL · VERSÃO 4.6');}}document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);setTimeout(fix,800);setTimeout(fix,2500);})();</script></body>
 </html>
