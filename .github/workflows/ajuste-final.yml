@@ -1,0 +1,29 @@
+name: Ajuste final logo e selo
+on:
+  push:
+    paths:
+      - '.github/workflows/ajuste-final.yml'
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Injetar ajuste de textos
+        run: |
+          python3 - <<'PY'
+          s=open('index.html',encoding='utf-8').read()
+          if 'rx-reflex-ajuste' not in s:
+              js="""<script id="rx-reflex-ajuste">(function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var t=n.nodeValue;if(t.indexOf('SENSI')>-1)n.nodeValue=t.replace(/SENSI/g,'REFLEX');else if(t.trim()==='Sensi')n.nodeValue=t.replace('Sensi','Reflex');else if(t.indexOf('DOWNLOAD OFICIAL')>-1&&t.indexOf('4.6')<0)n.nodeValue=t.replace('DOWNLOAD OFICIAL','DOWNLOAD OFICIAL \u00b7 VERS\u00c3O 4.6');}}document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);setTimeout(fix,800);setTimeout(fix,2500);})();</script>"""
+              s=s.replace('</body>',js+'</body>',1) if '</body>' in s else s+js
+              open('index.html','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit e remover workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/ajuste-final.yml
+          git add index.html
+          git commit -m "Ajuste final RX REFLEX no logo e versao 4.6 no selo" || echo "sem mudancas"
+          git push
