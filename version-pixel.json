@@ -1,11 +1,11 @@
 {
   "downloadUrl": "https://www.mediafire.com/file/aeky7vg355fwb9y/RX_Pixel.apk/file",
   "notes": [
-    "Tela corrigida, botões visíveis",
-    "Capa redondinha em cima e embaixo, sem música",
-    "Campo só cola quando apertar"
+    "Correção: não para mais ao abrir",
+    "Aviso de atualização logo na capa",
+    "Mesmo pareamento de antes"
   ],
-  "title": "RX Pixel 2.8 chegou!",
-  "versionCode": 28,
-  "versionName": "2.8"
+  "title": "RX Pixel 2.11 chegou!",
+  "versionCode": 31,
+  "versionName": "2.11"
 }
