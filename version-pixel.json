@@ -1,11 +1,10 @@
 {
   "downloadUrl": "https://www.mediafire.com/file/aeky7vg355fwb9y/RX_Pixel.apk/file",
   "notes": [
-    "Correção: não fecha mais ao abrir",
-    "Capa simples e leve",
+    "Correção de abertura",
     "Mesmo pareamento de antes"
   ],
-  "title": "RX Pixel 2.12 chegou!",
-  "versionCode": 32,
-  "versionName": "2.12"
+  "title": "RX Pixel 2.13 chegou!",
+  "versionCode": 33,
+  "versionName": "2.13"
 }
