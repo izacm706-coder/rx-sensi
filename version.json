@@ -2,11 +2,11 @@
   "downloadUrl": "https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Reflex.apk",
   "minVersionCode": 76,
   "notes": [
-    "Menu combinadinho: Ajustes, Salvas e Macetinho",
-    "Resolução agora só no RX Pixel",
+    "Aviso de atualização logo na capa",
+    "Menu combinadinho",
     "Instala por cima mantendo conta e dados"
   ],
-  "title": "RX Reflex 4.11 chegou!",
-  "versionCode": 81,
-  "versionName": "4.11"
+  "title": "RX Reflex 4.12 chegou!",
+  "versionCode": 83,
+  "versionName": "4.12"
 }
