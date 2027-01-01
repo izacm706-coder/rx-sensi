@@ -2,11 +2,10 @@
   "downloadUrl": "https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Reflex.apk",
   "minVersionCode": 76,
   "notes": [
-    "Ajustes da sensi e tela de resolução mais limpa",
-    "Vídeo novo na Sensi IA",
+    "Capa com movimento mais forte",
     "Instala por cima mantendo conta e dados"
   ],
-  "title": "RX Reflex 4.8 chegou!",
-  "versionCode": 77,
-  "versionName": "4.8"
+  "title": "RX Reflex 4.9 chegou!",
+  "versionCode": 78,
+  "versionName": "4.9"
 }
