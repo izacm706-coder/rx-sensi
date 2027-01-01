@@ -2,10 +2,11 @@
   "downloadUrl": "https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Reflex.apk",
   "minVersionCode": 76,
   "notes": [
+    "Contador corrigido",
     "Sensi e resolução lado a lado",
     "Instala por cima mantendo conta e dados"
   ],
   "title": "RX Reflex 4.10 chegou!",
-  "versionCode": 79,
+  "versionCode": 80,
   "versionName": "4.10"
 }
