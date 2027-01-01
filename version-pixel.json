@@ -1,10 +1,11 @@
 {
   "downloadUrl": "https://www.mediafire.com/file/aeky7vg355fwb9y/RX_Pixel.apk/file",
   "notes": [
-    "Tela mais limpa: código, massinha e voltar ao original",
+    "Tela nova igual à referência, bordas redondinhas",
+    "Carregamento de 3 segundos",
     "Mesmo pareamento de antes"
   ],
-  "title": "RX Pixel 2.5 chegou!",
-  "versionCode": 25,
-  "versionName": "2.5"
+  "title": "RX Pixel 2.6 chegou!",
+  "versionCode": 26,
+  "versionName": "2.6"
 }
