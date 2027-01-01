@@ -1,1 +1,12 @@
-{"downloadUrl": "https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Reflex.apk", "minVersionCode": 76, "notes": ["App mais leve: saíram as funções que não mudavam o jogo", "Botão novo: salvar e abrir o jogo direto", "Correções de links e do aviso de atualização"], "title": "RX Reflex 4.7 chegou!", "versionCode": 76, "versionName": "4.7"}
+{
+  "downloadUrl": "https://github.com/izacm706-coder/rx-sensi/releases/latest/download/RX.Reflex.apk",
+  "minVersionCode": 76,
+  "notes": [
+    "Ajustes da sensi e tela de resolução mais limpa",
+    "Vídeo novo na Sensi IA",
+    "Instala por cima mantendo conta e dados"
+  ],
+  "title": "RX Reflex 4.8 chegou!",
+  "versionCode": 77,
+  "versionName": "4.8"
+}
