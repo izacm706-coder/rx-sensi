@@ -2119,6 +2119,19 @@ var owner=false;try{owner=/[?&]dono=1/.test(location.search)||localStorage.getIt
 if(owner)return;
 
 once(localStorage,"rx_count_visit_unique","link_unique");
+var RX_DEV_MATCH=[["iphone", ["iphone"]], ["ipad", ["ipad"]], ["infinix-note-50x", ["x6857", "note50x"]], ["infinix-note-50", ["infinixnote50"]], ["infinix-note-40", ["infinixnote40"]], ["infinix-hot-50", ["infinixhot50"]], ["infinix-hot-40", ["infinixhot40"]], ["infinix-smart-9", ["infinixsmart9"]], ["infinix-smart-8", ["infinixsmart8"]], ["galaxy-s24-ultra", ["s928", "s24ultra"]], ["galaxy-s24", ["s921", "s926", "galaxys24"]], ["galaxy-s23-ultra", ["s918", "s23ultra"]], ["galaxy-s23", ["s911", "s916", "galaxys23"]], ["galaxy-a56", ["a566", "galaxya56"]], ["galaxy-a55", ["a556", "galaxya55"]], ["galaxy-a54", ["a546", "galaxya54"]], ["galaxy-a36", ["a366", "galaxya36"]], ["galaxy-a35", ["a356", "galaxya35"]], ["galaxy-a34", ["a346", "galaxya34"]], ["galaxy-a26", ["a266", "galaxya26"]], ["galaxy-a25", ["a256", "galaxya25"]], ["galaxy-a24", ["a245", "galaxya24"]], ["galaxy-a16", ["a166", "a165", "galaxya16"]], ["galaxy-a15", ["a156", "a155", "galaxya15"]], ["galaxy-a14", ["a146", "a145", "galaxya14"]], ["galaxy-a06", ["a066", "a065", "galaxya06"]], ["galaxy-a05", ["a056", "a055", "galaxya05"]], ["galaxy-a04", ["a046", "a045", "galaxya04"]], ["galaxy-a03", ["a036", "a035", "galaxya03"]], ["galaxy-m35", ["m356", "galaxym35"]], ["galaxy-m15", ["m156", "galaxym15"]], ["moto-g75", ["motog75"]], ["moto-g64", ["motog64"]], ["moto-g55", ["motog55"]], ["moto-g54", ["motog54"]], ["moto-g35", ["motog35"]], ["moto-g34", ["motog34"]], ["moto-g24", ["motog24"]], ["moto-g15", ["motog15"]], ["moto-g14", ["motog14"]], ["moto-g05", ["motog05"]], ["moto-g04", ["motog04"]], ["moto-edge-50", ["edge50"]], ["moto-edge-40", ["edge40"]], ["redmi-note-14-pro", ["redminote14pro"]], ["redmi-note-14", ["redminote14"]], ["redmi-note-13-pro", ["redminote13pro"]], ["redmi-note-13", ["redminote13"]], ["redmi-note-12", ["redminote12"]], ["redmi-14c", ["redmi14c"]], ["redmi-13c", ["redmi13c"]], ["redmi-13", ["redmi13"]], ["redmi-12", ["redmi12"]], ["poco-x7", ["pocox7"]], ["poco-x6", ["pocox6"]], ["poco-f6", ["pocof6"]], ["poco-m6", ["pocom6"]], ["poco-c65", ["pococ65"]], ["poco-c75", ["pococ75"]], ["realme-c67", ["realmec67", "rmx3890"]], ["realme-c65", ["realmec65"]], ["realme-c61", ["realmec61"]], ["realme-c55", ["realmec55"]], ["realme-c53", ["realmec53"]], ["realme-note-60", ["realmenote60"]], ["realme-note-50", ["realmenote50"]], ["tecno-spark", ["spark"]], ["tecno-camon", ["camon"]]];
+function rxDevSlug(t){t=String(t||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+for(var i=0;i<RX_DEV_MATCH.length;i++){var ps=RX_DEV_MATCH[i][1];
+for(var j=0;j<ps.length;j++){if(t.indexOf(ps[j])>=0)return RX_DEV_MATCH[i][0];}}
+if(/samsung|galaxy|sm[a-z]/.test(t))return "samsung-outro";
+if(/motorola|moto/.test(t))return "motorola-outro";
+if(/poco/.test(t))return "poco-outro";
+if(/xiaomi|redmi/.test(t))return "xiaomi-outro";
+if(/infinix/.test(t))return "infinix-outro";
+if(/realme/.test(t))return "realme-outro";
+if(/android/.test(t))return "android-outro";
+return "outro";}
+try{once(localStorage,"rx_count_dev_site","dev_site_"+rxDevSlug(navigator.userAgent||""));}catch(e){}
 /* Online verdinho: 1 ping por aparelho por minuto, dono nunca conta. */
 (function(){try{
 var NS2="rx-sensi-3106b6932c76b57bae8d9834afb1a39d",HB="https://abacus.jasoncameron.dev/hit/"+NS2+"/online_";
