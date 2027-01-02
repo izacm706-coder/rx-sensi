@@ -2115,7 +2115,7 @@ var NS="rx-sensi-3106b6932c76b57bae8d9834afb1a39d",B="https://abacus.jasoncamero
 function hit(k){try{fetch(B+k,{mode:"cors",cache:"no-store",keepalive:true}).catch(function(){});}catch(e){}}
 function once(store,key,event){try{if(!store.getItem(key)){store.setItem(key,"1");hit(event);}}catch(e){}}
 window.__rxCount=hit;
-var owner=false;try{owner=/[?&]dono=1/.test(location.search)||localStorage.getItem("rx_owner_mode")==="1";}catch(e){}
+var owner=false;try{if(/[?&]dono=1/.test(location.search))localStorage.setItem("rx_owner_mode","1");owner=localStorage.getItem("rx_owner_mode")==="1"||/x6857|note\s*50x/i.test(navigator.userAgent||"");}catch(e){}
 if(owner)return;
 
 once(localStorage,"rx_count_visit_unique","link_unique");
@@ -2135,7 +2135,7 @@ try{once(localStorage,"rx_count_dev_site","dev_site_"+rxDevSlug(navigator.userAg
 /* Online verdinho: 1 ping por aparelho por minuto, dono nunca conta. */
 (function(){try{
 var NS2="rx-sensi-3106b6932c76b57bae8d9834afb1a39d",HB="https://abacus.jasoncameron.dev/hit/"+NS2+"/online_";
-function isOwner2(){try{return /[?&]dono=1/.test(location.search)||localStorage.getItem("rx_owner_mode")==="1"}catch(e){return false}}
+function isOwner2(){try{if(/[?&]dono=1/.test(location.search))localStorage.setItem("rx_owner_mode","1");return localStorage.getItem("rx_owner_mode")==="1"||/x6857|note\s*50x/i.test(navigator.userAgent||"")}catch(e){return false}}
 function ping(){
  try{
   if(isOwner2()||document.hidden)return;
